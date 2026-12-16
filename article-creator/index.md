@@ -13,6 +13,11 @@ Osobna aplikacja do przygotowywania artykułów z agentami AI, obsługująca wie
 
 ## Wdrożone poprawki
 
+[Raport po testach · 16 grudnia 2026]({{ '/article-creator/raport-2026-12-16/' | relative_url }}){: .btn .btn-primary }
+
+20 zmian w aplikacji, decyzje redakcyjne, instrukcje dla testerów oraz scenariusze QA w JSON. Raport można też pobrać w PDF.
+
+
 [Podsumowanie poprawek od 29 października do 1 listopada 2026]({{ '/article-creator/poprawki-2026-10-29-2026-11-01/' | relative_url }}){: .btn .btn-primary }
 
 Zmiany dostępne na produkcji w wersji v43: prostsze przygotowanie marki, formularz artykułu, edytor, akceptacje, praca AI i SEO. Podsumowanie łączy poprawki według widoków i zawiera linki do ekranów aplikacji.

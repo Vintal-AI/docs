@@ -1,0 +1,381 @@
+{
+  "version": "2026-12-16",
+  "language": "pl",
+  "environment": "Izolowana lokalna aplikacja, dane syntetyczne, wbudowana przeglądarka, żadnych płatnych operacji lub zmian na produkcji. Niespełnione warunki wstępne oznaczają BLOCKED.",
+  "modes": {
+    "READ": "Odczyt gotowych danych",
+    "LOCAL": "Wyłącznie osobne lokalne dane testowe",
+    "STUB": "Docker Compose, Rails, WebMock, fikcyjne klucze i blokada połączeń zewnętrznych. Bez prawdziwych zleceń AI.",
+    "OBSERVE": "Diagnostyka bez oceny wdrożenia"
+  },
+  "results": [
+    "NOT_RUN",
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "OBSERVED_GAP",
+    "GAP_NOT_REPRODUCED"
+  ],
+  "record": [
+    "id",
+    "commit",
+    "role",
+    "fixture_id",
+    "observed",
+    "expected",
+    "result",
+    "evidence",
+    "blocker"
+  ],
+  "cases": [
+    {
+      "id": "AC-60",
+      "title": "Źródło i data informacji",
+      "scope": "Formularz",
+      "mode": "LOCAL",
+      "precondition": "Redaktor z prawem edycji profilu. Przygotuj też starszy wpis bez daty.",
+      "steps": [
+        "Profil marki",
+        "Wiedza marki",
+        "Dodaj materiał",
+        "wpisz „Karta A4” i datę 10.12.2026 w odpowiednich polach",
+        "zapisz i otwórz tytuł"
+      ],
+      "expected": "W szczegółach widać źródło i datę. Obie wartości można edytować.",
+      "assertion": "Po odświeżeniu oba pola są zgodne z wpisem. Stary wpis nadal nie ma przypisanej daty.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-78",
+      "title": "Gdzie zapisać ustawienia SEO",
+      "scope": "Nawigacja i zapis",
+      "mode": "LOCAL",
+      "precondition": "Nowa marka bez ustawień. Otwórz dwa formularze przed pierwszym zapisem.",
+      "steps": [
+        "Marka",
+        "Dane SEO marki",
+        "uzupełnij nazwę wydawcy i adres witryny",
+        "Zapisz dane SEO",
+        "odśwież"
+      ],
+      "expected": "Dane pozostają widoczne. Przy błędzie formularz zachowuje wpisane wartości.",
+      "assertion": "Zapisz w A, potem inne dane w B. B sygnalizuje konflikt i zachowuje wpis. Po ponownym odczycie serwer zwraca A.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-58",
+      "title": "Pochodzenie adresów",
+      "scope": "Opis danych",
+      "mode": "READ",
+      "precondition": "Dwa wpisy o różnym pochodzeniu, jeden bez daty.",
+      "steps": [
+        "Dane SEO marki",
+        "Indeks adresów witryny",
+        "porównaj wpis ręczny i importowany"
+      ],
+      "expected": "Pod datą widzisz „Dane wpisane ręcznie” lub „Dane z importu”.",
+      "assertion": "Brak daty daje kreskę. Metoda nadal jest widoczna przy obu adresach.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-69",
+      "title": "Zapis bez zmian zachowuje ocenę",
+      "scope": "Poprawka",
+      "mode": "LOCAL",
+      "precondition": "Zapisana ocena bieżącej wersji. Zanotuj jej identyfikator, liczbę ocenionych reguł i numer wersji danych.",
+      "steps": [
+        "Otwórz aktualny raport SEO i GEO",
+        "zapisz te same dane SEO marki",
+        "wróć do raportu i odśwież"
+      ],
+      "expected": "Ta sama ocena pozostaje aktualna. Nie klikaj ponownej oceny.",
+      "assertion": "Bez zmian wszystkie trzy wartości są stałe. Po zmianie wydawcy przybywa wersja danych, poprzedni raport pozostaje w historii.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-57",
+      "title": "Własny profil reguł",
+      "scope": "Podpowiedź",
+      "mode": "READ",
+      "precondition": "Osoba zarządzająca profilem.",
+      "steps": [
+        "Reguły SEO i GEO",
+        "rozpocznij nowy profil",
+        "Wybór zasad"
+      ],
+      "expected": "Nad katalogiem widać objaśnienie ograniczeń.",
+      "assertion": "Widoczna informacja o wyborze z katalogu i braku własnych reguł. Wyjdź bez zapisu.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-75",
+      "title": "Kto sprawdza wcześniejsze publikacje",
+      "scope": "Opis roli",
+      "mode": "READ",
+      "precondition": "Marka z dostępem do zespołu AI.",
+      "steps": [
+        "Zespół AI",
+        "otwórz kartę Oskara"
+      ],
+      "expected": "Opis odsyła do ręcznego sprawdzenia wcześniejszych publikacji.",
+      "assertion": "Karta wymienia indeks adresów i wyjaśnia brak automatycznego porównania.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-63",
+      "title": "Co oznacza poprawny link",
+      "scope": "Opis raportu",
+      "mode": "READ",
+      "precondition": "Zapisany wynik HTTP 200 dla przykładowego adresu.",
+      "steps": [
+        "Otwórz zapisany raport sprawdzania linków",
+        "przeczytaj opis zakresu"
+      ],
+      "expected": "Oba ograniczenia są jawne.",
+      "assertion": "Opis wymienia obie granice. Odczyt nie wymaga odwiedzenia zewnętrznej strony.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-61",
+      "title": "Tryb zaawansowany i zgoda na pisanie",
+      "scope": "Nowa funkcja",
+      "mode": "STUB",
+      "precondition": "Symuluj fragment o 80 odbitkach, drugi niezatwierdzony fragment, streszczenie oraz próbę użycia 120 odbitek.",
+      "steps": [
+        "Nowy artykuł",
+        "Zaawansowany",
+        "w Temacie dodaj „Album mieści 80 odbitek” i pochodzenie „Karta A4, wyd. 2026”",
+        "przejdź do Weryfikacji",
+        "zaznacz właściwy fragment"
+      ],
+      "expected": "Samo otwarcie kroku nie zleca pisania. Na produkcji zatrzymaj się przed „Zatwierdź i zleć pisanie”. Samo streszczenie nie wystarczy do zatwierdzenia faktu.",
+      "assertion": "Przed zgodą zero zleceń pisania. W symulacji zatwierdź raz i ponów tę samą decyzję. Powstaje jedno zlecenie, autor dostaje tylko zaakceptowany dowód. Niepoparta liczba trafia do uwag.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Dołącz liczniki zleceń i zapis symulacji.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-74",
+      "title": "Ile może kosztować kliknięcie",
+      "scope": "Podgląd kosztów",
+      "mode": "STUB",
+      "precondition": "Przygotuj trzy podglądy kosztów i zasymuluj podwyżkę wyceny po wyświetleniu.",
+      "steps": [
+        "Sprawdź podsumowanie kreatora",
+        "porównaj z listą poprawek i oknem ponownej oceny",
+        "anuluj"
+      ],
+      "expected": "Kwoty są dostępne przed zleceniem pracy.",
+      "assertion": "Odczyt i anulowanie nie rezerwują środków. Droższe zlecenie bez nowej zgody nie trafia do kolejki.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Dołącz liczniki zleceń i zapis symulacji.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-66",
+      "title": "Ostrzeżenie o języku AI we wstępie",
+      "scope": "Ostrzeżenie",
+      "mode": "STUB",
+      "precondition": "Zasymuluj przyjęcie nowego szkicu z leadem „Taki zakres podaje opracowanie AI”.",
+      "steps": [
+        "Otwórz przyjęty szkic",
+        "Komentarze",
+        "odszukaj uwagę przy słowach „opracowanie AI”"
+      ],
+      "expected": "Uwaga wskazuje fragment. Treść pozostaje do decyzji redaktora.",
+      "assertion": "Jedno ostrzeżenie dla danej wersji, treść bez zmian, brak dodatkowego zlecenia. Kontrolny neutralny wstęp bez ostrzeżenia.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Dołącz liczniki zleceń i zapis symulacji.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-65",
+      "title": "Podgląd przed wyborem produktu",
+      "scope": "Kreator",
+      "mode": "LOCAL",
+      "precondition": "Dwa produkty. Jeden już zaznaczony.",
+      "steps": [
+        "Nowy artykuł",
+        "Obrazki",
+        "Dodaj produkt",
+        "podejrzyj kartę i zamknij"
+      ],
+      "expected": "Lista zaznaczonych produktów pozostaje bez zmian.",
+      "assertion": "Porównaj identyfikatory wyboru przed i po podglądzie drugiego produktu. Muszą być identyczne.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-102",
+      "title": "Realizacja briefu",
+      "scope": "Etap 1 · otwarte",
+      "mode": "READ",
+      "precondition": "Polecenie „Porównaj w tabeli album i pudełko oraz zastosowanie każdego z nich”. Tabela opisuje tylko album.",
+      "steps": [
+        "Artykuły",
+        "Aktywne",
+        "Brief",
+        "wróć do podglądu",
+        "Realizacja briefu",
+        "Pokaż tabelę"
+      ],
+      "expected": "Przy niepełnym porównaniu widać „Częściowo”, fragment tabeli i brakujące elementy.",
+      "assertion": "Panel wymienia brak pudełka i jego zastosowania. Odnośnik prowadzi do tabeli. Odczyt nie zmienia oceny SEO ani nie zleca AI.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-62",
+      "title": "Klikalne linki i pogrubienia",
+      "scope": "Format tekstu",
+      "mode": "STUB",
+      "precondition": "Podstaw odpowiedź autora z zatwierdzonym celem https://example.com/album i pogrubionym tekstem. Dodaj próbę z nieznanym identyfikatorem.",
+      "steps": [
+        "Otwórz nowy szkic z linkiem i pogrubieniem",
+        "sprawdź adres w edytorze",
+        "porównaj z eksportem HTML"
+      ],
+      "expected": "Link prowadzi pod właściwy adres, a wyróżnienie pozostaje widoczne.",
+      "assertion": "Porównaj cel i pogrubienie w szkicu, po poprawce innego fragmentu i w HTML. Nieznany identyfikator nie może utworzyć linku.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Dołącz liczniki zleceń i zapis symulacji.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-70",
+      "title": "Kolejne kroki w poradniku",
+      "scope": "Zakres oceny GEO",
+      "mode": "STUB",
+      "precondition": "Włącz właściwą regułę. A zawiera „Krok 1. Otwórz formularz. Krok 2. Wpisz adres”. B to lista dwóch produktów. Brief bez instrukcji.",
+      "steps": [
+        "Otwórz raport poradnika z instrukcją",
+        "odszukaj kontrolę kompletności kroków",
+        "porównaj ze zwykłą listą"
+      ],
+      "expected": "Procedura kwalifikuje się do sprawdzenia. Samo wyliczenie produktów nie wystarcza.",
+      "assertion": "W symulacji sprawdź zestaw reguł przekazany do oceny. Kontrola jest w A i nie występuje w B. Nie wymagaj pozytywnego werdyktu.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Dołącz liczniki zleceń i zapis symulacji.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-68",
+      "title": "Brak wymaganej sekcji FAQ",
+      "scope": "Otwarte · diagnostyka",
+      "mode": "OBSERVE",
+      "precondition": "Dwa raporty tego samego profilu i tekstu. Jedyna różnica to wymóg FAQ.",
+      "steps": [
+        "Porównaj dwa zapisane raporty dla tekstów bez FAQ",
+        "w pierwszym zleceniu wymagaj FAQ, w drugim pozostaw je opcjonalne",
+        "sprawdź uzasadnienie"
+      ],
+      "expected": "Cel poprawki jest spełniony, gdy wymagany brak jest widoczny, a pominięcie opcjonalnego elementu ma powód.",
+      "assertion": "Zapisz oba statusy, uzasadnienia i liczby ocenionych reguł. Identyczne „nie dotyczy” mimo wymogu oznacz jako OBSERVED_GAP. Nie zakładaj naprawy.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-71",
+      "title": "Wynik SEO i GEO przy decyzji",
+      "scope": "Widoczność",
+      "mode": "READ",
+      "precondition": "Konto uprawnione i kontrolne bez dostępu do wyniku. Przygotuj bieżącą i historyczną ocenę.",
+      "steps": [
+        "Do mojej akceptacji",
+        "otwórz artykuł",
+        "przeczytaj wynik obok przycisków decyzji"
+      ],
+      "expected": "Widać, co spełniono, czego nie spełniono lub czego nie można było ocenić.",
+      "assertion": "Panel dotyczy wyłącznie bieżącej wersji. Nie ujawnia wyniku bez uprawnienia. Nie oddawaj głosu.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-72",
+      "title": "Zatwierdzenie za inną osobę",
+      "scope": "Potwierdzenie",
+      "mode": "LOCAL",
+      "precondition": "Wyłącznie lokalna runda z brakującym głosem innej osoby.",
+      "steps": [
+        "Na koncie testowym Super Admin otwórz rundę wymagającą głosu naczelnego",
+        "Zatwierdź",
+        "przeczytaj okno",
+        "anuluj"
+      ],
+      "expected": "Pierwsze kliknięcie otwiera pytanie. Po anulowaniu runda nadal czeka na decyzję.",
+      "assertion": "Po anulowaniu zero nowych głosów. W osobnej kopii potwierdź raz i sprawdź zapis jednego głosu administratora. Nieaktualne potwierdzenie musi być odrzucone.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-77",
+      "title": "Rzeczywisty wynik pracy agentów",
+      "scope": "Historia",
+      "mode": "READ",
+      "precondition": "Runda poprawek z dwoma pominiętymi zadaniami, bez zapisu i bez nowej wersji.",
+      "steps": [
+        "Artykuł",
+        "Praca agentów",
+        "wybierz zlecone poprawki",
+        "Zobacz przebieg",
+        "porównaj liczby i rozliczenie"
+      ],
+      "expected": "Dla dwóch pominiętych zadań zobaczysz „Pominięto wszystkie zadania” i „Wykonano: 0 z 2”.",
+      "assertion": "Lista i szczegóły zgodne. Zero wykonanych, dwa pominięte, zero zapisanych zmian. Link kosztów wskazuje tę rundę. Brak danych historycznych o weryfikacji nie jest sukcesem.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-76",
+      "title": "Menu bez przewijania w bok",
+      "scope": "Interfejs",
+      "mode": "READ",
+      "precondition": "Okna 1280 × 800 i 1440 × 900. Sprawdź 100% i 125% ze stałymi paskami przewijania, jeśli środowisko na to pozwala.",
+      "steps": [
+        "Rozwiń menu marki",
+        "otwórz wszystkie sekcje",
+        "przejdź klawiszem Tab do ostatniej dostępnej pozycji"
+      ],
+      "expected": "Panel nie przesuwa się w bok. Przy małej wysokości można przewijać go w dół.",
+      "assertion": "W każdej konfiguracji porównaj scrollWidth i clientWidth przewijanego panelu. Pierwszy nie przekracza drugiego. Zapisz wymiary, powiększenie, fokus i zrzut. Brak konfiguracji oznacz BLOCKED.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-73",
+      "title": "Czysty tekst dla WordPressa",
+      "scope": "Eksport",
+      "mode": "LOCAL",
+      "precondition": "Przygotuj wszystkie pola i dwukrotny nagłówek „Próba łącza”.",
+      "steps": [
+        "Zatwierdzony artykuł",
+        "eksportuj nowy ZIP oraz fragment CMS",
+        "rozpakuj ZIP",
+        "otwórz wordpress-seo.txt",
+        "porównaj z wersją artykułu"
+      ],
+      "expected": "Pięć pól odpowiada eksportowanej wersji. Status może pozostać w PDF i wykazie plików ZIP.",
+      "assertion": "Sprawdź HTML, CMS i Markdown bez ramki. Kotwice proba-lacza i proba-lacza-2 są różne. Po późniejszej edycji stary pakiet zachowuje pierwotne wartości.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "AC-64",
+      "title": "Nagłówki tabel w HTML",
+      "scope": "Eksport",
+      "mode": "LOCAL",
+      "precondition": "Dwa wiersze danych, jeden oznaczony nagłówek. Druga tabela zawiera komórkę przechodzącą przez granicę nagłówka.",
+      "steps": [
+        "Oznacz pierwszy wiersz tabeli jako nagłówek",
+        "pobierz nowy HTML",
+        "sprawdź kod tabeli"
+      ],
+      "expected": "W zwykłej tabeli kolumny „Produkt” i „Cena (zł)” są zgrupowane nad danymi.",
+      "assertion": "Sprawdź HTML, fragment CMS i HTML w ZIP. W zwykłej tabeli thead poprzedza tbody. Przy scaleniu przez granicę zachowana jest jedna grupa wierszy.",
+      "artifact": "Widok wyniku oraz zapis porównania przed i po. Usuń dane osobowe.",
+      "result": "NOT_RUN"
+    }
+  ]
+}
